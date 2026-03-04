@@ -1,0 +1,120 @@
+# USB Camera Setup Guide
+
+## Problem
+PyUSB shows "No backend available" - you need WinUSB driver installed.
+
+## Solution: Install WinUSB Driver with Zadig
+
+### Step 1: Download Zadig
+1. Go to: https://zadig.akeo.ie/
+2. Download **zadig-2.9.exe** (or latest version)
+3. Save to Downloads folder
+
+### Step 2: Run Zadig
+1. **Right-click** zadig-2.9.exe → **Run as Administrator**
+2. Zadig window will open
+
+### Step 3: Show All Devices
+1. In Zadig menu: **Options** → Check **"List All Devices"**
+
+### Step 4: Find Your Camera
+1. In the dropdown at top, look for one of these:
+   - **USB Camera** (VID:04FC, PID:5380)
+   - **SPCA6500**
+   - Any device showing **VID_04FC&PID_5380**
+   
+2. Select it from the dropdown
+
+### Step 5: Install WinUSB Driver
+1. Make sure the dropdown shows your camera device
+2. In the middle section, look at the driver boxes:
+   - **Left box** (current driver): Might say "(NONE)" or "usbstor" or "Mass Storage"
+   - **Right box** (target driver): Select **WinUSB** from dropdown
+3. Click the big button: **"Replace Driver"** or **"Install Driver"**
+4. Wait for installation (10-30 seconds)
+5. Should show "Driver installed successfully"
+
+### Step 6: Test Camera
+1. Close Zadig
+2. Run in PowerShell:
+   ```powershell
+   python usb_camera_controller.py
+   ```
+
+### Expected Output (Success)
+```
+============================================================
+SharkX Camera USB Controller
+============================================================
+[*] Looking for camera (VID: 0x4fc, PID: 0x5380)...
+[+] Camera found!
+    Manufacturer: ...
+    Product: ...
+[+] Configuration set
+[*] Getting firmware version...
+[+] Firmware version: V1.2.9
+[*] Setting camera mode to: PC CAMERA (4)
+[+] Camera mode changed successfully
+[*] Attempting to open camera stream...
+```
+
+## Troubleshooting
+
+### Can't find camera in Zadig list
+- Make sure camera is connected via USB
+- Try unplugging and replugging USB cable
+- Check Device Manager: device should appear somewhere
+- Make sure "List All Devices" is checked in Zadig Options
+
+### Driver installation fails
+- Make sure you ran Zadig as Administrator
+- Try a different USB port
+- Disable antivirus temporarily
+- Reboot and try again
+
+### Python still shows "No backend available"
+Try installing libusb manually:
+```powershell
+# Download libusb
+Invoke-WebRequest -Uri "https://github.com/libusb/libusb/releases/download/v1.0.27/libusb-1.0.27.7z" -OutFile "libusb.7z"
+
+# Extract and copy DLL to Python directory
+# You'll need 7-Zip to extract
+```
+
+### Camera not working after driver install
+1. Unplug camera
+2. Wait 10 seconds  
+3. Plug back in
+4. Run script again
+
+## What Happens After Driver Install?
+
+Once WinUSB is installed:
+1. Camera will no longer appear as USB storage (D:\ drive)
+2. Python can now control the camera directly
+3. You can switch camera to "PC Camera" mode
+4. Camera becomes a standard USB webcam
+5. Works in VLC, Windows Camera app, etc.
+
+## Reverting Back
+
+To restore USB storage mode:
+1. Open **Device Manager**
+2. Find camera under "libusb-win32 devices" or "Universal Serial Bus devices"
+3. Right-click → **Update driver**
+4. Choose "Browse my computer for drivers"
+5. Choose "Let me pick from available drivers"
+6. Select **"USB Mass Storage Device"**
+7. Camera returns to storage mode (D:\ drive available)
+
+## Next Steps
+
+After successful driver installation:
+```powershell
+# Run controller
+python usb_camera_controller.py
+
+# Camera will switch to PC Camera mode
+# Then open VLC or Windows Camera app to view
+```

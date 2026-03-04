@@ -1,0 +1,59 @@
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Ignore virtual environments
+venv/
+ENV/
+env/
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore log files
+*.log
+
+# Ignore temporary files
+*.tmp
+*.temp
+scan_results_*.txt
+camera_discovery_results.txt
+
+# Don't ignore our firmware analysis
+!V05/
+
+# Ignore large firmware binaries but keep structure
+*.bin
+*.BIN
+*.brn
+*.BRN
+*.sfw
+
+# Keep important firmware files
+!USB_CAM5000.ini
+!DBGLOG.TXT
+!*.txt
+!*.md
+
+# Ignore build artifacts
+dist/
+build/
+*.egg-info/
+
+# Ignore downloads
+*.7z
+*.zip
+libusb.7z
+zadig-*.exe
